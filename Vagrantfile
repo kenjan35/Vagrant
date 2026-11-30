@@ -10,6 +10,15 @@ Vagrant.configure("2") do |config|
       vb.memory = 512
       vb.cpus = 1
     end
+    server.vm.provision "shell", inline: <<-SHELL
+      apt-get update
+      apt-get install -y curl
+
+      curl -sfL https://get.k3s.io | \
+  INSTALL_K3S_EXEC="server --node-ip=192.168.56.110 --advertise-address=192.168.56.110" \
+  sh -
+
+    SHELL
   end
 
   config.vm.define "atolojanSW" do |agent|
